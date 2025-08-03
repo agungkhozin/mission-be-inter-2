@@ -22,3 +22,4 @@ async function testDbConnection() {
 }
 
 testDbConnection();
+module.exports = pool;
