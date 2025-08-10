@@ -1,0 +1,56 @@
+const db = require("../configs/db");
+const create = async (moviesData) => {
+  //  `id` int(11) NOT NULL AUTO_INCREMENT,
+  //`title` varchar(255) DEFAULT NULL,
+  //`description` text DEFAULT NULL,
+  //`image` varchar(255) DEFAULT NULL,
+  //`type` varchar(50) DEFAULT NULL,
+  //`age_rating` varchar(10) DEFAULT NULL,
+  //`duration` varchar(20) DEFAULT NULL,
+  //`episodes` int(11) DEFAULT NULL,
+  //PRIMARY KEY (`id`)
+  const {
+    movie_id,
+    title,
+    description,
+    image,
+    type,
+    age_rating,
+    duration,
+    episodes,
+  } = moviesData;
+const [result] = await db.execute {
+    insert into movies (movie_id, title, description, image, type, age_rating, duration, episodes) values 
+(1, 'card Alice in Borderland', 'Arisu Ryohei - seorang pria muda yang tidak memiliki pekerjaan dan terobsesi dengan video game—tiba-tiba menemukan dirinya berada dalam versi Tokyo yang aneh dan kosong di mana dia dan teman-temannya harus bersaing dalam permainan berbahaya untuk bertahan hidup. Di dunia yang aneh ini, Arisu bertemu dengan Usagi, seorang wanita muda yang menjelajahi game sendirian. Setelah permainan berbahaya yang menguji batas Arisu, keduanya berangkat bersama untuk mengungkap satu demi satu misteri saat mereka mempertaruhkan nyawa dan menghadapi apa artinya hidup.', '/list-film/alice.png', 'Serial TV', '18+', NULL, 16),
+(2, 'card All of Us Are Dead', 'Sekelompok siswa terjebak di sekolah menengah saat wabah zombie menyebar. Mereka harus berjuang untuk bertahan hidup dan menemukan cara untuk melarikan diri dari sekolah yang terisolasi.', '/list-film/allofus.png', 'Serial TV', '18+', NULL, 12),
+(3, 'card Avatar: The Way of Water', 'Jake Sully dan Neytiri membentuk keluarga dan berusaha untuk menjaga mereka tetap aman. Namun, mereka harus meninggalkan rumah dan menjelajahi bagian lain dari Pandora ketika ancaman baru muncul.', '/list-film/avatar.png', 'Film', '13+', '3j 12m', NULL),
+(4, 'card The Batman', 'Ketika seorang pembunuh berantai mulai menargetkan Gotham, Batman harus menyelidiki dan mengungkap kebenaran di balik kejahatan yang mengancam kota. Dalam prosesnya, ia menemukan korupsi yang mengakar di Gotham dan hubungan antara keluarganya dan para penjahat.', '/list-film/batman.png', 'Film', '17+', '2j 56m', NULL),
+(5, 'card Baymax', 'Baymax adalah robot perawat yang diciptakan untuk membantu orang-orang yang membutuhkan perawatan medis. Dalam serial ini, Baymax berkeliling kota San Fransokyo untuk membantu orang-orang dengan berbagai masalah kesehatan dan emosional.', '/list-film/baymax.png', 'Serial TV', 'SU', NULL, 6),
+(6, 'card Big Hero 6', 'Setelah kehilangan kakaknya, Hiro Hamada, seorang jenius robotika, bergabung dengan sekelompok teman untuk membentuk tim superhero yang berjuang melawan penjahat yang mengancam kota mereka.', '/list-film/bighero.png', 'Film', 'SU', '1j 42m', NULL),
+(7, 'card Black Adam', 'Film superhero aksi dari DC Universe.', '/list-film/blackadam.png', 'Film', '13+', '2j 5m', NULL),
+(8, 'card Blue Lock', 'Anime sepak bola intens menjelang piala dunia.', '/list-film/bluelock.png', 'Serial TV', '13+', NULL, 24),
+(9, 'card My Hero Academy', 'Kisah para pahlawan muda dengan kekuatan luar biasa.', '/list-film/bokunohero.png', 'Serial TV', '13+', NULL, 138),
+(10, 'card The Devil All The Time', 'Film thriller psikologi menegangkan.', '/list-film/devilalltime.png', 'Film', '17+', '2j 18m', NULL),
+(11, 'card Dilan 1991', 'Drama romansa anak remaja Indonesia.', '/list-film/dilan.png', 'Film', '13+', '2j 1m', NULL),
+(12, 'card Doctor Strange In The Multiverse of Madness', 'Aksi Doctor Strange melintasi multiverse.', '/list-film/doctorstrange.png', 'Film', '13+', '2j 6m', NULL),
+(13, 'card Don''t Look Up', 'Drama komedi tentang peringatan bencana yang diabaikan.', '/list-film/dontlookup.png', 'Film', '17+', '2j 18m', NULL),
+(14, 'card Fast and Furious X', 'Aksi balap mobil gila-gilaan seri ke-10.', '/list-film/fastx.png', 'Film', '13+', '2j 21m', NULL),
+(15, 'card Guardian of Galaxy Vol 3', 'Aksi seru para penjaga galaksi di luar angkasa.', '/list-film/guardian.png', 'Film', '13+', '2j 30m', NULL),
+(16, 'card Happiness (Drakor)', 'Drama Korea bertahan hidup di tengah krisis.', '/list-film/happiness.png', 'Serial TV', '17+', NULL, 12),
+(17, 'card Jurassic World Dominion', 'Kembalinya dino di dunia modern.', '/list-film/jurassic.png', 'Film', '13+', '2j 27m', NULL),
+(18, 'card Drakor (belum tau judulnya)', 'Drama Korea misterius.', '/list-film/korea.png', 'Serial TV', NULL, NULL, NULL),
+(19, 'card Megan', 'Boneka AI yang menimbulkan teror.', '/list-film/megan.png', 'Film', '17+', '1j 42m', NULL),
+(20, 'card The Little Mermaid', 'Petualangan putri duyung mencari dunia baru.', '/list-film/mermaid.png', 'Film', 'SU', '2j 15m', NULL),
+(21, 'card Missing', 'Kisah pencarian orang hilang misterius.', '/list-film/missing.png', 'Film', '13+', '1j 51m', NULL),
+(22, 'card A Man Called Otto', 'Drama lucu sekaligus menyentuh tentang tetangga pemarah.', '/list-film/otto.png', 'Film', '13+', '2j 6m', NULL),
+(23, 'card Ant Man & Wasp: Quantumania', 'Aksi pahlawan mini menjelajah quantum realm.', '/list-film/quantum.png', 'Film', '13+', '2j 4m', NULL),
+(24, 'card Rio', 'Film animasi tentang burung biru di Brasil.', '/list-film/rio.png', 'Film', 'SU', '1j 36m', NULL),
+(25, 'card Shazam', 'Remaja dengan kekuatan dewa-dewa petir.', '/list-film/shazam.png', 'Film', '13+', '2j 12m', NULL),
+(26, 'card Sonic 2', 'Kelanjutan petualangan si landak biru super cepat.', '/list-film/sonic.png', 'Film', 'SU', '2j 2m', NULL),
+(27, 'card Spiderman: Multiverse?', 'Aksi Spiderman Miles Morales di multiverse.', '/list-film/spiderman.png', 'Film', 'SU', '2j 20m', NULL),
+(28, 'card Stuart Little', 'Petualangan seru tikus kecil bernama Stuart.', '/list-film/stuart.png', 'Film', 'SU', '1j 24m', NULL),
+(29, 'card Suzume', 'Anime Jepang petualangan dan fantasi.', '/list-film/suzume.png', 'Film', '13+', '2j 2m', NULL),
+(30, 'card Ted Lasso', 'Pelatih bola unik dengan motivasi konyol.', '/list-film/tedlasso.png', 'Serial TV', '17+', NULL, 34),
+(31, 'card The Tomorrow War', 'Perang melawan alien masa depan.', '/list-film/tomorrow.png', 'Film', '13+', '2j 18m', NULL);
+
+};
