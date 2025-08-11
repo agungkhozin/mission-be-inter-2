@@ -20,7 +20,7 @@ const create = async (moviesData) => {
     episodes,
   } = moviesData;
   const [result] = await db.execute(
-    " insert into movie (movie_id, title, description, image, type, age_rating, duration, episodes) values (?, ?, ?, ?, ?, ?, ?, ?)",
+    "insert into movie (movie_id, title, description, image, type, age_rating, duration, episodes) values (?, ?, ?, ?, ?, ?, ?, ?)",
     [movie_id, title, description, image, type, age_rating, duration, episodes]
   );
   return result.insertId;
