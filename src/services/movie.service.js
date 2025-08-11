@@ -5,4 +5,4 @@ const create = (movieData) => {
 const movieService = {
   create,
 };
-module.exports = movieService;
+module.exports = movieService; 

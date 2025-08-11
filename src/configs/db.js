@@ -1,5 +1,7 @@
 const mysql = require("mysql2/promise");
 require("dotenv").config();
+
+//connect ke database yang saya gunakan pakai pooling 
 const pool = mysql.createPool({
   host: process.env.DB_HOST,
   port: process.env.DB_PORT,
