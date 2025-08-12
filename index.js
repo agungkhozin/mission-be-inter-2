@@ -4,7 +4,9 @@ const db = require("./src/configs/db");
 const app = express();
 const port = process.env.PORT || "3000";
 
-app.use("/api", require("./src/routes"));
+app.use(express.json());
+
+app.use("/api/v1", require("./src/routes"));
 app.use("/health", (req, res) => {
   res.send({ message: "OK" });
 });

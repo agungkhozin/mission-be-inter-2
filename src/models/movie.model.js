@@ -1,14 +1,6 @@
 const db = require("../configs/db");
-const create = async (moviesData) => {
-  //  `id` int(11) NOT NULL AUTO_INCREMENT,
-  //`title` varchar(255) DEFAULT NULL,
-  //`description` text DEFAULT NULL,
-  //`image` varchar(255) DEFAULT NULL,
-  //`type` varchar(50) DEFAULT NULL,
-  //`age_rating` varchar(10) DEFAULT NULL,
-  //`duration` varchar(20) DEFAULT NULL,
-  //`episodes` int(11) DEFAULT NULL,
-  //PRIMARY KEY (`id`)
+
+const create = async (movieData) => {
   const {
     movie_id,
     title,
@@ -18,15 +10,52 @@ const create = async (moviesData) => {
     age_rating,
     duration,
     episodes,
-  } = moviesData;
-  const [result] = await db.execute(
-    "insert into movie (movie_id, title, description, image, type, age_rating, duration, episodes) values (?, ?, ?, ?, ?, ?, ?, ?)",
+  } = movieData;
+  const [result] = await db.query(
+    "INSERT INTO movies (id, title, description, image, type, age_rating, duration, episodes) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
     [movie_id, title, description, image, type, age_rating, duration, episodes]
   );
   return result.insertId;
 };
-const movieModel = {
-  create,
+
+const getAll = async () => {
+  const [rows] = await db.query("SELECT * FROM movies");
+  return rows;
 };
 
-module.exports = movieModel;
+const getById = async (id) => {
+  const [rows] = await db.query("SELECT * FROM movies WHERE id = ?", [id]);
+  return rows[0];
+};
+
+const update = async (id, movieData) => {
+  const fields = [];
+  const values = [];
+
+  for (const [key, value] of Object.entries(movieData)) {
+    fields.push(`${key} = ?`);
+    values.push(value);
+  }
+
+  values.push(id);
+
+  const [result] = await db.query(
+    `UPDATE movies SET ${fields.join(", ")} WHERE id = ?`,
+    values
+  );
+
+  return result.affectedRows > 0;
+};
+
+const remove = async (id) => {
+  const [result] = await db.query("DELETE FROM movies WHERE id = ?", [id]);
+  return result.affectedRows > 0;
+};
+
+module.exports = {
+  create,
+  getAll,
+  getById,
+  update,
+  remove,
+};
