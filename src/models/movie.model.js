@@ -12,7 +12,7 @@ const create = async (movieData) => {
     episodes,
   } = movieData;
   const [result] = await db.query(
-    "INSERT INTO movies (id, title, description, image, type, age_rating, duration, episodes) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+    "INSERT INTO movies (movie_id, title, description, image, type, age_rating, duration, episodes) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
     [movie_id, title, description, image, type, age_rating, duration, episodes]
   );
   return result.insertId;
@@ -23,12 +23,14 @@ const getAll = async () => {
   return rows;
 };
 
-const getById = async (id) => {
-  const [rows] = await db.query("SELECT * FROM movies WHERE id = ?", [id]);
+const getById = async (movie_id) => {
+  const [rows] = await db.query("SELECT * FROM movies WHERE movie_id = ?", [
+    movie_id,
+  ]);
   return rows[0];
 };
 
-const update = async (id, movieData) => {
+const update = async (movie_id, movieData) => {
   const fields = [];
   const values = [];
 
@@ -37,18 +39,20 @@ const update = async (id, movieData) => {
     values.push(value);
   }
 
-  values.push(id);
+  values.push(movie_id);
 
   const [result] = await db.query(
-    `UPDATE movies SET ${fields.join(", ")} WHERE id = ?`,
+    `UPDATE movies SET ${fields.join(", ")} WHERE movie_id = ?`,
     values
   );
 
   return result.affectedRows > 0;
 };
 
-const remove = async (id) => {
-  const [result] = await db.query("DELETE FROM movies WHERE id = ?", [id]);
+const remove = async (movie_id) => {
+  const [result] = await db.query("DELETE FROM movies WHERE movie_id = ?", [
+    movie_id,
+  ]);
   return result.affectedRows > 0;
 };
 
